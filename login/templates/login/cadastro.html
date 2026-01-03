@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+                /* NAV */
+        nav {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        nav a {
+            color: #8a2be2;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .cadastro-card {
+            background: #111;
+            padding: 32px;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            box-shadow:
+                0 0 25px rgba(138, 43, 226, 0.6),
+                0 0 60px rgba(138, 43, 226, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0); }
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        label {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #1a1a1a;
+            color: #fff;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8a2be2;
+            box-shadow: 0 0 8px rgba(138, 43, 226, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #8a2be2;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #7a1fd1;
+        }
+
+        .success {
+            color: #4caf50;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #ff4d4d;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .login-link {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #8a2be2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+    </nav>
+    <div class="cadastro-card">
+
+        <h1>Cadastro</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'cadastro' %}">
+            {% csrf_token %}
+
+            <label for="id_name">Nome</label>
+            <input
+                type="text"
+                id="id_name"
+                name="name"
+                placeholder="Seu nome"
+                required
+                autocomplete="name"
+            >
+
+            <label for="id_email">Email</label>
+            <input
+                type="email"
+                id="id_email"
+                name="email"
+                placeholder="seu@email.com"
+                required
+                autocomplete="email"
+            >
+
+            <label for="id_password">Senha</label>
+            <input
+                type="password"
+                id="id_password"
+                name="password"
+                placeholder="Digite sua senha"
+                required
+                autocomplete="new-password"
+            >
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <div class="login-link">
+            <a href="{% url 'login' %}">Já tem conta? Fazer login</a>
+        </div>
+    </div>
+
+</body>
+</html>
